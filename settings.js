@@ -50,7 +50,7 @@ export function openSettings(entries, onRestore) {
         ${standalone ? '' : row('install','share','添加到 iPhone 主屏幕')}
         ${navigator.storage?.persist ? row('persist','shield','请求持久存储') : ''}
       </div>
-      <p>联网时自动检查更新。新版本下载完成后，关闭所有日笺窗口再打开即可使用。</p>
+      <p>联网时自动检查更新。新版本下载完成后，关闭所有願い窗口再打开即可使用。</p>
     </div>`);
   const find = selector => settings.querySelector(selector);
   find('.export').onclick = () => backupSheet(false);
@@ -62,9 +62,9 @@ export function openSettings(entries, onRestore) {
   if (!standalone) find('.install').onclick = () => sheet('settings', '添加到主屏幕', `
     ${sheetBar('添加到主屏幕')}
     <div class="scroll help">
-      <ol><li>用 iPhone 的 Safari 打开日笺，轻点分享按钮 ${icon('share',18)}。</li>
+      <ol><li>用 iPhone 的 Safari 打开願い，轻点分享按钮 ${icon('share',18)}。</li>
         <li>选择“添加到主屏幕”。如果看到“作为网页 App 打开”，请将它打开，然后轻点“添加”。</li>
-        <li>从主屏幕打开日笺，保持联网，直到设置中显示“已可离线使用”。</li></ol>
+        <li>从主屏幕打开願い，保持联网，直到设置中显示“已可离线使用”。</li></ol>
       <p>主屏幕应用与浏览器可能使用不同的存储空间。若已在浏览器写过日记，请先导出备份，再到主屏幕应用中恢复。</p>
     </div>`);
   find('.check-update').onclick = async () => {
@@ -90,7 +90,7 @@ export function openSettings(entries, onRestore) {
 
 function offerDownload(dialog, blob, extension) {
   const output = dialog.querySelector('.output');
-  const name = `日笺-${dayKey()}-${time(Date.now()).replace(':','')}.${extension}`;
+  const name = `願い-${dayKey()}-${time(Date.now()).replace(':','')}.${extension}`;
   const url = URL.createObjectURL(blob);
   dialog.addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 30000));
   const size = blob.size < 1048576 ? Math.ceil(blob.size/1024) + ' KB' : (blob.size/1048576).toFixed(2) + ' MB';
@@ -140,7 +140,7 @@ function backupSheet(restore, onRestore) {
     ${sheetBar(title)}
     <div class="scroll">
       <div class="intro">${icon(restore ? 'restore' : 'lock',30)}
-        <h3>${restore ? '选择日笺备份文件' : '设置备份密码'}</h3>
+        <h3>${restore ? '选择願い备份文件' : '设置备份密码'}</h3>
         <p>${restore ? '校验文件后，你可以先查看备份摘要。' : '请妥善保管密码，忘记后无法恢复备份。'}</p>
       </div>
       <form autocomplete="off">

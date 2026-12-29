@@ -36,8 +36,8 @@ export function readEntry(entry, refresh) {
       ${moods.has(entry.mood) ? `<span class="mood-label">${moods.get(entry.mood)} ${escape(entry.mood)}</span>` : ''}
       ${entry.title.trim() ? `<h2>${escape(entry.title)}</h2>` : ''}
       <p>${escape(entry.body)}</p>
-      <div class="gallery">${entry.photos.map((id,i) =>
-        `<button data-index="${i}"><img data-photo="${id}" alt="查看照片 ${i+1}"></button>`).join('')}</div>
+      <div class="originals">${entry.photos.map((id,i) =>
+        `<button data-index="${i}"><img data-full data-photo="${id}" alt="查看照片 ${i+1}"></button>`).join('')}</div>
       <button class="danger delete">${icon('trash',17)}删除日记</button>
     </article>`);
   loadThumbs(dialog);

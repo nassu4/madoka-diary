@@ -82,7 +82,7 @@ function empty(title, note, illustration) {
     <h3>${title}</h3><p>${note}</p></div>`;
 }
 
-function entryList(rows) {
+function entryList(rows, originals = false) {
   const sorted = [...rows];
   if (sort === 'old') sorted.reverse();
   if (sort === 'edited') sorted.sort((a,b) => b.updatedAt-a.updatedAt);
@@ -90,7 +90,8 @@ function entryList(rows) {
     const title = row.title.trim();
     const excerpt = row.body.trim().replace(/\s+/g, ' ').slice(0, 220);
     const meta = row.date.slice(0,4) === today.slice(0,4) ? monthDay(row.date) : fullDate(row.date);
-    return `<button class="entry-row" data-id="${row.id}">
+    return `<article class="entry-row">
+      <button class="row-open" data-id="${row.id}">
       <span class="row-text">
         <span class="metadata">${meta} · ${weekday(row.date)}　${time(row.createdAt)}
           ${row.favorite ? `<span class="is-favorite" aria-label="已收藏">${icon('favorite',16)}</span>` : ''}
@@ -98,9 +99,12 @@ function entryList(rows) {
         ${title ? `<strong>${escape(title.slice(0,120))}</strong>` : ''}
         ${excerpt ? `<span class="excerpt">${escape(excerpt)}</span>` : !title ? '<strong>照片日记</strong>' : ''}
       </span>
-      ${row.photos.length ? `<span class="row-photo"><img data-photo="${row.photos[0]}" alt="日记照片">
+      ${!originals && row.photos.length ? `<span class="row-photo"><img data-photo="${row.photos[0]}" alt="日记照片">
         ${row.photos.length > 1 ? `<small>${row.photos.length}</small>` : ''}</span>` : ''}
-    </button>`;
+      </button>
+      ${originals && row.photos.length ? `<div class="originals">${row.photos.map((id,i) =>
+        `<button data-original="${id}" aria-label="查看原图 ${i+1}"><img data-full data-photo="${id}" alt="日记照片 ${i+1}"></button>`).join('')}</div>` : ''}
+    </article>`;
   }).join('')}</div>`;
 }
 
@@ -192,7 +196,7 @@ function render() {
     return;
   } else if (tab === 'journal') {
     main.innerHTML = hero() + heading('全部日记', entries.length) +
-      (entries.length ? entryList(entries) : empty('还没有日记', '如果能许一个愿望，你会写下什么？', 'book'));
+      (entries.length ? entryList(entries, true) : empty('还没有日记', '如果能许一个愿望，你会写下什么？', 'book'));
   } else if (tab === 'calendar') {
     main.innerHTML = calendar();
   } else if (tab === 'album') {
@@ -218,10 +222,13 @@ main.addEventListener('click', event => {
   if (!button) return;
   const data = button.dataset;
   if ('write' in data) {
-    if (!crypto.randomUUID) return toast('请通过 HTTPS 或 localhost 打开日笺。');
+    if (!crypto.randomUUID) return toast('请通过 HTTPS 或 localhost 打开願い。');
     editEntry(null, tab === 'calendar' ? selectedDay : dayKey(), refresh);
   } else if (data.id) {
     readEntry(entries.find(e => e.id === data.id), refresh);
+  } else if (data.original) {
+    const row = entries.find(e => e.photos.includes(data.original));
+    if (row) openPhoto(row.photos, row.photos.indexOf(data.original), null, () => readEntry(row, refresh));
   } else if (data.image) {
     const ids = entries.flatMap(e => e.photos);
     openPhoto(ids, ids.indexOf(data.image), null, id =>

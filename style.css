@@ -48,6 +48,7 @@ svg { flex: none; display: block; }
 }
 .topbar, .sheetbar { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr; }
 .topbar { height: 98px; }
+.brand img { border-radius: 28%; }
 .brand {
   justify-self: start; color: var(--accent); font: bold 29px/1.4 var(--serif);
   letter-spacing: .05em; gap: 11px; min-height: 44px;
@@ -103,10 +104,15 @@ svg { flex: none; display: block; }
 /* Diary, photos and calendar */
 .entry-list { margin-top: 12px; display: grid; gap: 12px; }
 .entry-row {
-  text-align: left; padding: 20px 24px; gap: 20px; justify-content: space-between;
+  padding: 20px 24px;
   border-radius: 18px; background: var(--surface); width: 100%; min-width: 0;
   box-shadow: 0 1px 5px #78315510; line-height: 1.6;
 }
+.row-open { width: 100%; gap: 12px; justify-content: space-between; text-align: left; line-height: 1.6; }
+.originals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+.originals:empty { display: none; }
+.originals button { width: 100%; border-radius: 12px; overflow: hidden; background: var(--soft); }
+.originals img { display: block; width: 100%; height: auto; min-height: 100px; max-height: 85dvh; object-fit: contain; }
 .row-text { min-width: 0; overflow-wrap: anywhere; }
 .metadata { font-size: 13px; color: var(--weak); display: flex; align-items: center; gap: 9px; }
 .row-text strong, .excerpt { margin-top: 5px; }
@@ -251,7 +257,7 @@ dialog::backdrop { background: rgb(15 27 22 / 28%); backdrop-filter: blur(5px); 
   }
   .topbar { height: 76px; grid-template-columns: 1fr auto; }
   .brand { font-size: 26px; gap: 9px; }
-  .brand svg { width: 33px; height: 33px; }
+  .brand img { width: 33px; height: 33px; }
   .tools { gap: 3px; }
   .tools .icon { width: 23px; height: 23px; }
   #tabs {

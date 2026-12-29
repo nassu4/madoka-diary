@@ -93,12 +93,12 @@ export function sheetBar(title) {
     <h2>${title}</h2><span></span></div>`;
 }
 
-// Only request visible thumbnails. Release the URL after decoding.
+// Only request visible photos. Release the URL after decoding.
 const thumbObserver = new IntersectionObserver(changes => {
   for (const { target, isIntersecting } of changes) {
     if (!isIntersecting) continue;
     thumbObserver.unobserve(target);
-    displayPhoto(target, target.dataset.photo);
+    displayPhoto(target, target.dataset.photo, target.hasAttribute('data-full'));
   }
 }, {rootMargin: '280px'});
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9fb" media="(prefers-color-scheme:light)">
+  <meta name="theme-color" content="#221a28" media="(prefers-color-scheme:dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="日笺">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' blob:; manifest-src 'self'; connect-src 'self'">
+  <title>日笺</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./madoka.webp">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <header class="topbar">
+      <button class="brand" data-tab="journal" aria-label="日笺首页">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="currentColor" aria-hidden="true">
+          <path d="M19 33C15 29 9 27 2 27V9C9 9 16 12 19 16Z"/>
+          <path d="M21 33V16C24 12 31 9 38 9V27C31 27 25 29 21 33Z"/>
+          <path d="M2 30Q12 30 20 36Q28 30 38 30" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M20 0Q21 6 27 7Q21 8 20 14Q19 8 13 7Q19 6 20 0" fill="#e5aa45"/>
+        </svg>
+        日笺
+      </button>
+      <nav aria-label="主导航" id="tabs"></nav>
+      <div class="tools">
+        <button class="icon-btn" id="search" aria-label="搜索日记" title="搜索日记"></button>
+        <button class="icon-btn" id="settings" aria-label="设置" title="设置"></button>
+      </div>
+    </header>
+    <main id="main"></main>
+    <noscript>请启用 JavaScript，以便在本机读写日记。</noscript>
+  </div>
+</body>
+</html>

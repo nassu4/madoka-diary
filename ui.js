@@ -102,6 +102,20 @@ const thumbObserver = new IntersectionObserver(changes => {
   }
 }, {rootMargin: '280px'});
 
+export function entryPhotos(ids) {
+  if (!ids.length) return '';
+  const layout = ids.length === 1 ? 'single' : [2, 4].includes(ids.length) ? 'pair' : 'triple';
+  const cells = ids.slice(0, 9).map((id, index) => {
+    const more = index === 8 ? ids.length - 9 : 0;
+    const label = `查看第 ${index + 1} 张原图` + (more ? `，另有 ${more} 张` : '');
+    return `<button data-index="${index}" aria-label="${label}">
+      <img ${ids.length === 1 ? 'data-full' : ''} data-photo="${id}" alt="日记照片 ${index + 1}">
+      ${more ? `<span class="more-photos" aria-hidden="true">+${more}</span>` : ''}
+    </button>`;
+  });
+  return `<div class="entry-photos ${layout}">${cells.join('')}</div>`;
+}
+
 export function loadThumbs(root) {
   root.querySelectorAll('img[data-photo]').forEach(img => thumbObserver.observe(img));
 }

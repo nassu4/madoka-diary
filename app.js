@@ -1,7 +1,7 @@
 import { listEntries } from './storage.js';
 import {
   icon, escape, dayKey, dateOf, weekday, monthDay, fullDate, time, moods,
-  toast, clearThumbs, loadThumbs, openPhoto, pad
+  toast, clearThumbs, entryPhotos, loadThumbs, openPhoto, pad
 } from './ui.js';
 import { editEntry, readEntry } from './editor.js';
 import { initUpdates, openSettings } from './settings.js';
@@ -82,7 +82,7 @@ function empty(title, note, illustration) {
     <h3>${title}</h3><p>${note}</p></div>`;
 }
 
-function entryList(rows, originals = false) {
+function entryList(rows, showPhotos = false) {
   const sorted = [...rows];
   if (sort === 'old') sorted.reverse();
   if (sort === 'edited') sorted.sort((a,b) => b.updatedAt-a.updatedAt);
@@ -99,11 +99,10 @@ function entryList(rows, originals = false) {
         ${title ? `<strong>${escape(title.slice(0,120))}</strong>` : ''}
         ${excerpt ? `<span class="excerpt">${escape(excerpt)}</span>` : !title ? '<strong>照片日记</strong>' : ''}
       </span>
-      ${!originals && row.photos.length ? `<span class="row-photo"><img data-photo="${row.photos[0]}" alt="日记照片">
+      ${!showPhotos && row.photos.length ? `<span class="row-photo"><img data-photo="${row.photos[0]}" alt="日记照片">
         ${row.photos.length > 1 ? `<small>${row.photos.length}</small>` : ''}</span>` : ''}
       </button>
-      ${originals && row.photos.length ? `<div class="originals">${row.photos.map((id,i) =>
-        `<button data-original="${id}" aria-label="查看原图 ${i+1}"><img data-full data-photo="${id}" alt="日记照片 ${i+1}"></button>`).join('')}</div>` : ''}
+      ${showPhotos ? entryPhotos(row.photos) : ''}
     </article>`;
   }).join('')}</div>`;
 }
@@ -226,9 +225,10 @@ main.addEventListener('click', event => {
     editEntry(null, tab === 'calendar' ? selectedDay : dayKey(), refresh);
   } else if (data.id) {
     readEntry(entries.find(e => e.id === data.id), refresh);
-  } else if (data.original) {
-    const row = entries.find(e => e.photos.includes(data.original));
-    if (row) openPhoto(row.photos, row.photos.indexOf(data.original), null, () => readEntry(row, refresh));
+  } else if ('index' in data) {
+    const id = button.closest('.entry-row').querySelector('.row-open').dataset.id;
+    const row = entries.find(e => e.id === id);
+    if (row) openPhoto(row.photos, Number(data.index), null, () => readEntry(row, refresh));
   } else if (data.image) {
     const ids = entries.flatMap(e => e.photos);
     openPhoto(ids, ids.indexOf(data.image), null, id =>

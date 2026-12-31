@@ -2,7 +2,7 @@ import { deleteEntry, saveEntry } from './storage.js';
 import { preparePhoto } from './photos.js';
 import {
   icon, escape, fullDate, weekday, time, moods, toast, sheet, confirmAction,
-  openPhoto, displayPhoto, loadThumbs, clearThumbs
+  openPhoto, displayPhoto, entryPhotos, loadThumbs, clearThumbs
 } from './ui.js';
 
 function favoriteButton(favorite) {
@@ -36,8 +36,7 @@ export function readEntry(entry, refresh) {
       ${moods.has(entry.mood) ? `<span class="mood-label">${moods.get(entry.mood)} ${escape(entry.mood)}</span>` : ''}
       ${entry.title.trim() ? `<h2>${escape(entry.title)}</h2>` : ''}
       <p>${escape(entry.body)}</p>
-      <div class="originals">${entry.photos.map((id,i) =>
-        `<button data-index="${i}"><img data-full data-photo="${id}" alt="查看照片 ${i+1}"></button>`).join('')}</div>
+      ${entryPhotos(entry.photos)}
       <button class="danger delete">${icon('trash',17)}删除日记</button>
     </article>`);
   loadThumbs(dialog);

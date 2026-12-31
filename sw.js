@@ -1,5 +1,5 @@
 // 每次发布使用新的版本号，新增静态资源也要列入 FILES。
-const VERSION = '1.2.0-pages';
+const VERSION = '1.3.0-pages';
 const FILES = [
   'index.html',
   'style.css',
